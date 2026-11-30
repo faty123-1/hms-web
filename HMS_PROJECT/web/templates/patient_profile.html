@@ -1,0 +1,76 @@
+<!-- web/templates/patient_profile.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon Profil — HMS</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+    :root { --navy: #0b1f3a; --blue: #1a56db; --teal: #0ea5e9; --surface: #f0f5ff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--surface); display: flex; min-height: 100vh; }
+    .sidebar { width: 260px; flex-shrink: 0; background: var(--navy); height: 100vh; position: fixed; display: flex; flex-direction: column; padding: 28px 20px; }
+    .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; color: white; text-decoration: none; }
+    .logo-text { font-family: 'DM Serif Display', serif; font-size: 22px; }
+    .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 15px; border-radius: 12px; color: rgba(255,255,255,0.65); text-decoration: none; margin-bottom: 4px; }
+    .nav-item.active { background: var(--blue); color: white; }
+    .main { margin-left: 260px; flex: 1; padding: 30px 35px; }
+    .card { background: white; border-radius: 18px; padding: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); max-width: 600px; }
+    .field { margin-bottom: 20px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; }
+    input { width: 100%; padding: 12px; border: 1.5px solid var(--border); border-radius: 10px; background: var(--surface); }
+    .btn { background: var(--blue); color: white; border: none; padding: 12px 20px; border-radius: 10px; cursor: pointer; font-weight: 600; width: 100%; }
+    .alert { padding: 15px; border-radius: 10px; margin-bottom: 20px; font-size: 14px; }
+    .alert-success { background: #dcfce7; color: #15803d; }
+</style>
+</head>
+<body>
+<div class="sidebar">
+    <a href="/patient_dashboard" class="logo">
+        <i class="fa-solid fa-hospital fa-2x"></i> <span class="logo-text">HMS</span>
+    </a>
+    <a href="/patient_dashboard" class="nav-item"><i class="fa-solid fa-house"></i> Dashboard</a>
+    <a href="/patient_appointments" class="nav-item"><i class="fa-solid fa-calendar-plus"></i> Rendez-vous</a>
+    <a href="/patient_bills" class="nav-item"><i class="fa-solid fa-file-invoice-dollar"></i> Factures</a>
+    <a href="/patient_profile" class="nav-item active"><i class="fa-solid fa-user-pen"></i> Mon Profil</a>
+    <a href="/logout" class="nav-item" style="margin-top:auto; color:#f87171;"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a>
+</div>
+<div class="main">
+    <h1 style="font-family:'DM Serif Display'; margin-bottom: 20px;">Mon Profil</h1>
+    <div class="card">
+        {% if success %}<div class="alert alert-success">{{ success }}</div>{% endif %}
+        <form method="POST" enctype="multipart/form-data">
+          <div class="field" style="text-align: center;">
+        {% if patient[4] %} <!-- Index 4 est la colonne photo -->
+            <img src="data:image/jpeg;base64,{{ patient[4] }}" style="width:100px; height:100px; border-radius:50%; object-fit:cover; border:3px solid var(--blue);">
+        {% else %}
+            <div style="width:100px; height:100px; border-radius:50%; background:var(--surface); margin:0 auto; display:flex; align-items:center; justify-content:center;">
+                <i class="fa-solid fa-user fa-3x" style="color:var(--muted);"></i>
+            </div>
+        {% endif %}
+        <input type="file" name="photo" accept="image/*" style="margin-top:10px; font-size:12px;">
+    </div>
+            <div class="field">
+                <label>Nom complet</label>
+                <input type="text" name="nom" value="{{ patient[1] }}" required>
+            </div>
+            <div class="field">
+                <label>Âge</label>
+                <input type="number" name="age" value="{{ patient[2] }}" required>
+            </div>
+            <div class="field">
+                <label>Téléphone</label>
+                <input type="text" name="telephone" value="{{ patient[3] }}" required>
+            </div>
+            <div class="field">
+                <label>Nouveau mot de passe (laisser vide pour garder l'actuel)</label>
+                <input type="password" name="new_password">
+            </div>
+            <button type="submit" class="btn">Enregistrer les modifications</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
